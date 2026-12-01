@@ -1,0 +1,152 @@
+{
+  "config": {
+    "seed": 42,
+    "n_traces": 2000,
+    "fps": 60,
+    "trace_len_samples": 90,
+    "horizons_ms": [
+      100,
+      200,
+      400,
+      800
+    ],
+    "viewport_px": 400
+  },
+  "overall": {
+    "100": {
+      "physics_mae": 10.479155149246361,
+      "ml_mae": 2.0412414088187023,
+      "physics_hit_rate": 1.0,
+      "ml_hit_rate": 1.0
+    },
+    "200": {
+      "physics_mae": 15.841960040463679,
+      "ml_mae": 4.902689828077797,
+      "physics_hit_rate": 1.0,
+      "ml_hit_rate": 1.0
+    },
+    "400": {
+      "physics_mae": 22.410157565011424,
+      "ml_mae": 9.939616073168008,
+      "physics_hit_rate": 1.0,
+      "ml_hit_rate": 1.0
+    },
+    "800": {
+      "physics_mae": 26.245593469490025,
+      "ml_mae": 11.011144602689916,
+      "physics_hit_rate": 1.0,
+      "ml_hit_rate": 1.0
+    }
+  },
+  "by_regime_horizon": {
+    "ballistic": {
+      "100": {
+        "n": 215,
+        "physics_mae": 2.0546435950564237,
+        "ml_mae": 1.7849534249230448,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "ml"
+      },
+      "200": {
+        "n": 215,
+        "physics_mae": 3.194013510862517,
+        "ml_mae": 4.264494099829847,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "physics"
+      },
+      "400": {
+        "n": 215,
+        "physics_mae": 4.74394892555281,
+        "ml_mae": 9.212745441957106,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "physics"
+      },
+      "800": {
+        "n": 215,
+        "physics_mae": 6.527495803573734,
+        "ml_mae": 10.590070092804384,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "physics"
+      }
+    },
+    "reading": {
+      "100": {
+        "n": 188,
+        "physics_mae": 0.2761990943466675,
+        "ml_mae": 0.30338427969346937,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "physics"
+      },
+      "200": {
+        "n": 188,
+        "physics_mae": 0.39157917007466736,
+        "ml_mae": 0.5787107060932841,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "physics"
+      },
+      "400": {
+        "n": 188,
+        "physics_mae": 0.5402511381698397,
+        "ml_mae": 1.1625790673932286,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "physics"
+      },
+      "800": {
+        "n": 188,
+        "physics_mae": 0.7337484238471882,
+        "ml_mae": 1.4639757890001064,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "physics"
+      }
+    },
+    "hesitation": {
+      "100": {
+        "n": 197,
+        "physics_mae": 29.410250187175183,
+        "ml_mae": 3.9794092099004787,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "ml"
+      },
+      "200": {
+        "n": 197,
+        "physics_mae": 44.39008241354685,
+        "ml_mae": 9.72563478496307,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "ml"
+      },
+      "400": {
+        "n": 197,
+        "physics_mae": 62.56131119815771,
+        "ml_mae": 19.10895689954365,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "ml"
+      },
+      "800": {
+        "n": 197,
+        "physics_mae": 72.11167401138269,
+        "ml_mae": 20.581696666644607,
+        "physics_hit_rate": 1.0,
+        "ml_hit_rate": 1.0,
+        "winner": "ml"
+      }
+    }
+  },
+  "calibration": {
+    "physics_ece_norm": 2.1358255270554545,
+    "ml_ece_norm": 0.9806062366403862
+  },
+  "crossover": {
+    "ml_beats_physics_at_or_after_ms": 100
+  }
+}
