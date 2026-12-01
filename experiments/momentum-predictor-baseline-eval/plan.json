@@ -1,0 +1,26 @@
+{
+  "slug": "momentum-predictor-baseline-eval",
+  "title": "Physics vs ML scroll momentum prediction: which wins?",
+  "question": "Does a learned regressor beat the physics-based momentum extrapolation for predicting scroll stopping position, and under what conditions does each fail?",
+  "hypothesis": "The physics model (velocity + friction-decay) will win on short horizons (<300ms) and ballistic flings, but a small gradient-boosted regressor on recent velocity/acceleration features will win on longer horizons and on 'hesitation' traces where the user decelerates non-monotonically. I expect crossover around 400ms.",
+  "method": "Generate a synthetic scroll trace dataset (N=2000 traces) with three regimes: ballistic flings (exponential decay), reading scrolls (low velocity + pauses), and hesitation (non-monotonic deceleration), with realistic noise calibrated to typical 60Hz touch input. Implement two predictors: (1) a physics baseline matching the logic in momentum-calculator.py (v0 + friction coefficient fit per-trace), (2) a GradientBoostingRegressor on windowed features (last 5 velocity samples, acceleration, jerk). Evaluate stopping-position MAE and 'within-viewport' accuracy at horizons of 100/200/400/800ms, broken down by regime. Also log calibration: does predicted confidence track actual error?",
+  "dataset": "Synthetic scroll traces generated in-script with numpy; seed fixed for reproducibility. Parameters (friction, initial velocity distributions) chosen to match ranges reported in the extension's existing velocity-tracker.js defaults.",
+  "metrics": [
+    "stopping-position MAE (pixels)",
+    "within-viewport hit rate",
+    "calibration ECE"
+  ],
+  "requirements": [
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "pandas"
+  ],
+  "expected_artifacts": [
+    "experiments/momentum-predictor-baseline-eval/results.json",
+    "experiments/momentum-predictor-baseline-eval/mae_by_horizon.png",
+    "experiments/momentum-predictor-baseline-eval/findings.md"
+  ],
+  "expected_runtime_seconds": 120,
+  "why_this_next": "The repo ships both a physics momentum-calculator.py and an ML velocity-predictor.py but there's no documented comparison of which is actually better, when, or by how much. Before adding more services, we should know whether the ML layer earns its complexity \u2014 this is the kind of 'measure before you build' SRE discipline Fellows reviewers look for, and the regime breakdown mirrors how Anthropic frames capability-vs-reliability tradeoffs."
+}
