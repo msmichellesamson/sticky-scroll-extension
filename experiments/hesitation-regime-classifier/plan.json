@@ -1,0 +1,27 @@
+{
+  "slug": "hesitation-regime-classifier",
+  "title": "Early-window hesitation gesture classifier",
+  "question": "Can we reliably detect hesitation scrolls from the first 100-150ms of velocity samples, so ML prediction only runs where it earns its keep?",
+  "hypothesis": "A lightweight classifier on first-100ms velocity features (mean, std, sign-changes, jerk) will separate hesitation from ballistic/reading gestures with AUC > 0.85. Sign-changes and jerk variance will be the dominant features, since hesitation is defined by non-monotonic deceleration.",
+  "method": "Generate synthetic scroll traces for three regimes (ballistic fling, steady reading, hesitation with 1-3 reversals) using the same friction/velocity distributions implied by the prior experiment, N=600 per class at 60Hz. Extract features from only the first 100ms and 150ms windows (mean|v|, std|v|, max|v|, zero-crossings of acceleration, jerk variance, monotonicity ratio). Train logistic regression and a small random forest with 5-fold CV; compare against a hand-tuned rule baseline (zero-crossings >= 1). Report per-class precision/recall, ROC, and confusion matrix at the operating point that would route ~20-30% of traffic to ML.",
+  "dataset": "Synthetic, generated in-script. Parameters match the prior baseline eval's friction/velocity distributions for comparability. Seeded for reproducibility.",
+  "metrics": [
+    "ROC AUC (hesitation vs rest)",
+    "precision/recall at target routing rate",
+    "feature importance"
+  ],
+  "requirements": [
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "scipy"
+  ],
+  "expected_artifacts": [
+    "experiments/hesitation-regime-classifier/results.json",
+    "experiments/hesitation-regime-classifier/roc.png",
+    "experiments/hesitation-regime-classifier/confusion_matrix.png",
+    "experiments/hesitation-regime-classifier/findings.md"
+  ],
+  "expected_runtime_seconds": 60,
+  "why_this_next": "The prior experiment's main conclusion was that regime detection probably matters more than model choice, and explicitly flagged a hesitation-first-100ms classifier as the next step. This directly tests whether that routing architecture is feasible before committing to building it, and it reuses the synthetic generator assumptions so the two experiments compose."
+}
