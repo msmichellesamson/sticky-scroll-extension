@@ -36,16 +36,17 @@ The secondary question came from building `momentum-calculator.py`: the physics 
 ### Experiments
 
 - [`experiments/momentum-predictor-baseline-eval/`](experiments/momentum-predictor-baseline-eval/findings.md) — Physics vs. ML scroll momentum prediction across behavioral regimes
+- [`experiments/hesitation-regime-classifier/`](experiments/hesitation-regime-classifier/findings.md) — Early-window hesitation gesture classifier
 
 ## What I'm finding (so far)
 
 **Physics vs. ML momentum prediction ([full findings](experiments/momentum-predictor-baseline-eval/findings.md)):** The ML model's aggregate advantage (e.g., 11px vs. 26px MAE at 800ms) is almost entirely driven by hesitation scrolls—non-monotonic decelerations where physics MAE blows out to 72px at 800ms while ML holds at ~21px. On ballistic flings and reading scrolls, physics is competitive or better, and its edge grows with horizon length. The interesting takeaway isn't "ML wins"—it's that regime detection probably matters more than model choice, and routing to ML only on detected hesitation gestures would capture most of the gain at a fraction of the cost.
 
+**Early-window hesitation classifier ([full findings](experiments/hesitation-regime-classifier/findings.md)):** A logistic regression on seven cheap features extracted from just the first 100ms (~6 samples at 60Hz) achieves AUC ≈ 0.999 with zero false positives at a 25% routing rate—so the gating architecture is at least feasible on synthetic data. The more interesting result is what the classifier actually learned: hesitation is flagged by *high variance at low mean speed* (`std_abs_v` is the dominant feature), not by zero-crossings or jerk as I'd expected. The hand-tuned zero-crossings rule performed worse than chance (AUC 0.46), which suggests any real implementation should skip the threshold heuristic entirely. The main caveat is that AUC ≈ 1.0 on synthetic data almost certainly reflects the generator's own class boundaries—these numbers need stress-testing against real scroll recordings before they mean much.
+
 ## What I'd do next
 
-The findings point pretty directly at a lightweight upstream regime classifier: if you can identify a hesitation gesture from the first 100ms of velocity samples, you can route to ML only where it earns its keep and use the physics model everywhere else. That's a cleaner architecture than running GBM on every scroll event and would let me measure the actual cost/quality tradeoff in the browser context.
-
-Before building that, I'd want to stress-test the hesitation regime more—the 21px MAE at 800ms may be optimistic for sharper, multi-reversal hesitations—and sanity-check the synthetic friction and velocity distributions against at least a small set of real 60Hz touch traces. The synthetic dataset controls too much to treat these numbers as directly actionable yet.
+The classifier results clear the "is routing feasible?" bar, so the natural next step splits into two parallel questions. First, stress-test the generator's class overlap—nudge the hesitation distribution toward ballistic and reading (smaller reversal amplitude, more noise) to find the AUC cliff and get a realistic floor on classifier robustness. Second, wire the classifier as an actual gate in front of the heavier intent predictor and measure end-to-end latency and accuracy on a held-out trace set; that moves the question from "can we route?" to "does routing improve the system?" Validating feature rankings against a real labeled scroll dataset (even N~200 from something like MIND-S) should happen before either of those steps gets taken seriously.
 
 ## Status
 
@@ -77,3 +78,4 @@ docker-compose up -d
 - Naturally Physics-based Scroll with Momentum — Apple HIG
 - Scroll-linked Animations spec — W3C
 - GradientBoostingRegressor — scikit-learn docs
+- MIND-S touch-log dataset — ACM DL (doi:10.1145/3534625)
